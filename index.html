@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نغم | NAGHAM</title>
+
+<style>
+
+:root {
+    --background: #F2DED5;
+    --card: #FFF8F3;
+    --pink: #E7C5B8;
+    --text: #79574D;
+    --gold: #B38B58;
+    --hover: #F9E8E0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+}
+
+header {
+    background: var(--card);
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--gold);
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+button {
+    font-family: inherit;
+    background: var(--pink);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #D9B2A3;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px 35px;
+    background: var(--background);
+}
+
+.logo {
+    width: 180px;
+    max-width: 80%;
+    border-radius: 22px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 25px #79574D20;
+}
+
+.symbol {
+    color: var(--gold);
+    font-size: 65px;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 52px;
+    margin: 0;
+    color: var(--text);
+}
+
+.english-name {
+    font-size: 23px;
+    letter-spacing: 7px;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.school {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.slogan {
+    color: var(--text);
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 22px 50px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: block;
+    width: 100%;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    padding: 28px 15px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #79574D12;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    background: var(--hover);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #79574D25;
+}
+
+.icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.card strong {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0;
+}
+
+#lesson {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    margin-top: 30px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 20px #79574D15;
+}
+
+#lessonTitle {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+#lessonContent {
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    background: var(--card);
+    border-top: 1px solid var(--gold);
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+::selection {
+    background: var(--pink);
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 12px 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .school {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 35px 15px 20px;
+    }
+
+    .container {
+        padding: 15px 12px 35px;
+    }
+
+    .grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 22px 8px;
+    }
+
+    .card strong {
+        font-size: 17px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .icon {
+        font-size: 36px;
+    }
+
+    #lesson {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">♫ NAGHAM | نغم</div>
+
+    <button id="langButton" onclick="toggleLanguage()">
+        English
+    </button>
+</header>
+
+<section class="hero">
+
+    <img src="logo.png"
+         class="logo"
+         alt="NAGHAM Logo"
+         onerror="this.style.display='none'">
+
+    <div class="symbol">𝄞</div>
+
+    <h1>نَغَم</h1>
+
+    <div class="english-name">NAGHAM</div>
+
+    <div class="gold-line"></div>
+
+    <div class="school" id="school">
+        ثانوية ٢٥ فبراير
+    </div>
+
+    <p class="subtitle" id="subtitle">
+        المنصة التعليمية للتربية الموسيقية
+    </p>
+
+    <p class="slogan" id="slogan">
+        تعلّم • اعزف • أبدع
+    </p>
+
+</section>
+
+<main class="container">
+
+    <h2 class="section-title" id="sectionTitle">
+        اختر مسارك الموسيقي
+    </h2>
+
+    <div class="grid" id="courses"></div>
+
+    <section id="lesson">
+
+        <h2 id="lessonTitle"></h2>
+
+        <p id="lessonContent"></p>
+
+        <button id="closeButton" onclick="closeLesson()">
+            العودة إلى الأقسام
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p><strong>نَغَم | NAGHAM</strong></p>
+
+    <p id="footerSchool">
+        ثانوية ٢٥ فبراير — التربية الموسيقية
+    </p>
+
+    <p id="footerText">
+        منصة تعليمية مجانية بدون إعلانات
+    </p>
+
+    <p>♫ ♩ ♪ ♬</p>
+
+</footer>
+
+<script>
+
+let language = "ar";
+let activeLesson = null;
+
+const courses = [
+
+    {
+        icon: "🎻",
+        ar: "الكمان",
+        en: "Violin",
+        descAr: "تعلم أساسيات العزف على الكمان",
+        descEn: "Learn violin fundamentals",
+        lessonAr: "التعرف على أجزاء الكمان، وطريقة حمل الآلة والقوس، والأوتار الأساسية.",
+        lessonEn: "Learn violin parts, posture, bow grip and open strings."
+    },
+
+    {
+        icon: "🎶",
+        ar: "القانون",
+        en: "Qanun",
+        descAr: "تعلم العزف على آلة القانون",
+        descEn: "Learn to play the qanun",
+        lessonAr: "التعرف على أجزاء القانون والأوتار وطريقة استخدام الريشة.",
+        lessonEn: "Explore qanun parts, strings and playing techniques."
+    },
+
+    {
+        icon: "🪕",
+        ar: "العود",
+        en: "Oud",
+        descAr: "أساسيات العزف الشرقي",
+        descEn: "Learn Arabic oud fundamentals",
+        lessonAr: "التعرف على آلة العود وطريقة الجلوس وحمل الريشة والعزف على الأوتار.",
+        lessonEn: "Learn oud posture, pick technique and open strings."
+    },
+
+    {
+        icon: "🎹",
+        ar: "البيانو",
+        en: "Piano",
+        descAr: "تعلم النوتات والمفاتيح",
+        descEn: "Learn notes and piano keys",
+        lessonAr: "التعرف على مفاتيح البيانو البيضاء والسوداء وأسماء النغمات وترقيم الأصابع.",
+        lessonEn: "Learn piano keys, note names and finger numbering."
+    },
+
+    {
+        icon: "🎸",
+        ar: "الجيتار",
+        en: "Guitar",
+        descAr: "تعلم الأوتار والعزف",
+        descEn: "Learn guitar and chords",
+        lessonAr: "التعرف على أجزاء الجيتار والأوتار وطريقة العزف الأساسية.",
+        lessonEn: "Explore guitar parts, strings and basic techniques."
+    },
+
+    {
+        icon: "𝄞",
+        ar: "المقامات العربية",
+        en: "Arabic Maqamat",
+        descAr: "تعلم المقامات الموسيقية الشرقية",
+        descEn: "Explore Arabic musical modes",
+        lessonAr: "التعرف على مقامات الراست والبياتي والحجاز والنهاوند والكرد والصبا.",
+        lessonEn: "Explore Rast, Bayati, Hijaz, Nahawand, Kurd and Saba."
+    },
+
+    {
+        icon: "🎙️",
+        ar: "تدريبات الصوت",
+        en: "Vocal Training",
+        descAr: "تطوير الصوت ودقة الغناء",
+        descEn: "Improve singing and pitch",
+        lessonAr: "مقدمة في التنفس الصحيح والإحماء الصوتي والتدريب على دقة النغمات.",
+        lessonEn: "Introduction to breathing, vocal warm-ups and pitch accuracy."
+    },
+
+    {
+        icon: "🎼",
+        ar: "الصولفيج",
+        en: "Music Theory",
+        descAr: "قراءة النوتة الموسيقية",
+        descEn: "Learn music notation",
+        lessonAr: "التعرف على المدرج الموسيقي ومفتاح صول وأسماء النغمات والقيم الزمنية.",
+        lessonEn: "Learn the musical staff, treble clef, notes and rhythmic values."
+    },
+
+    {
+        icon: "🎚️",
+        ar: "التونر الذكي",
+        en: "Smart Tuner",
+        descAr: "ضبط النغمات والآلات الموسيقية",
+        descEn: "Tune instruments and check pitch",
+        lessonAr: "سيتم إضافة أداة تحليل الصوت باستخدام الميكروفون في المرحلة القادمة.",
+        lessonEn: "Microphone-based pitch detection will be added in the next stage."
+    },
+
+    {
+        icon: "⏱️",
+        ar: "المترونوم",
+        en: "Metronome",
+        descAr: "التدريب على الإيقاع والسرعة",
+        descEn: "Practice rhythm and tempo",
+        lessonAr: "سيتم إضافة مترونوم تفاعلي للتحكم بسرعة النبضات الموسيقية.",
+        lessonEn: "An interactive metronome with adjustable tempo will be added."
+    }
+
+];
+
+function renderCourses() {
+
+    const container =
+        document.getElementById("courses");
+
+    container.innerHTML = "";
+
+    courses.forEach((course, index) => {
+
+        const card =
+            document.createElement("button");
+
+        card.className = "card";
+        card.type = "button";
+
+        card.innerHTML = `
+            <span class="icon">
+                ${course.icon}
+            </span>
+
+            <strong>
+                ${language === "ar"
+                    ? course.ar : course.en}
+            </strong>
+
+            <p>
+                ${language === "ar"
+                    ? course.descAr : course.descEn}
+            </p>
+        `;
+
+        card.onclick = () => openLesson(index);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+function openLesson(index, scroll = true) {
+
+    activeLesson = index;
+
+    const course = courses[index];
+
+    document.getElementById("lessonTitle")
+        .textContent =
+        language === "ar"
+        ? course.ar : course.en;
+
+    document.getElementById("lessonContent")
+        .textContent =
+        language === "ar"
+        ? course.lessonAr : course.lessonEn;
+
+    const lesson =
+        document.getElementById("lesson");
+
+    lesson.style.display = "block";
+
+    if (scroll) {
+        lesson.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+}
+
+function closeLesson() {
+
+    activeLesson = null;
+
+    document.getElementById("lesson")
+        .style.display = "none";
+
+    document.getElementById("sectionTitle")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+function toggleLanguage() {
+
+    language =
+        language === "ar" ? "en" : "ar";
+
+    const isArabic = language === "ar";
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        isArabic ? "rtl" : "ltr";
+
+    document.getElementById("langButton")
+        .textContent =
+        isArabic ? "English" : "العربية";
+
+    document.getElementById("school")
+        .textContent =
+        isArabic
+        ? "ثانوية ٢٥ فبراير"
+        : "25 February High School";
+
+    document.getElementById("subtitle")
+        .textContent =
+        isArabic
+        ? "المنصة التعليمية للتربية الموسيقية"
+        : "Music Education Platform";
+
+    document.getElementById("slogan")
+        .textContent =
+        isArabic
+        ? "تعلّم • اعزف • أبدع"
+        : "Learn • Play • Create";
+
+    document.getElementById("sectionTitle")
+        .textContent =
+        isArabic
+        ? "اختر مسارك الموسيقي"
+        : "Choose Your Musical Journey";
+
+    document.getElementById("closeButton")
+        .textContent =
+        isArabic
+        ? "العودة إلى الأقسام"
+        : "Back to Courses";
+
+    document.getElementById("footerSchool")
+        .textContent =
+        isArabic
+        ? "ثانوية ٢٥ فبراير — التربية الموسيقية"
+        : "25 February High School — Music Education";
+
+    document.getElementById("footerText")
+        .textContent =
+        isArabic
+        ? "منصة تعليمية مجانية بدون إعلانات"
+        : "Free Education — No Ads";
+
+    renderCourses();
+
+    if (activeLesson !== null) {
+        openLesson(activeLesson, false);
+    }
+
+}
+
+renderCourses();
+
+</script>
+
+</body>
+</html>
