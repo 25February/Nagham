@@ -276,7 +276,13 @@ footer p {
         padding: 20px;
     }
 }
+.school {
+    color: #79574D;
+}
 
+.slogan {
+    color: #947044;
+}
 </style>
 </head>
 
@@ -342,17 +348,15 @@ footer p {
 </main>
 
 <footer>
+    <h3>نَغَم | NAGHAM</h3>
 
-    <p><strong>نَغَم | NAGHAM</strong></p>
+    <p id="footerSchool">
+        ثانوية ٢٥ فبراير
+    </p>
 
-<p id="footerSchool">
-    ثانوية ٢٥ فبراير — قسم التربية الموسيقية
-</p>
-
-    <p id="footerText" style="display: none;"></p>
-
-    <p>♫ ♩ ♪ ♬</p>
-
+    <p>
+        مديرة المدرسة – أ. عائشة يوسف
+    </p>
 </footer>
 
 <script>
@@ -576,17 +580,11 @@ function toggleLanguage() {
         ? "العودة إلى الأقسام"
         : "Back to Courses";
 
-   document.getElementById("footerSchool")
+document.getElementById("footerSchool")
     .textContent =
     isArabic
-    ? "ثانوية ٢٥ فبراير — قسم التربية الموسيقية"
-    : "25 February High School — Music Education Department";
-
-    document.getElementById("footerText")
-        .textContent =
-        isArabic
-        ? "منصة تعليمية مجانية بدون إعلانات"
-        : "Free Education — No Ads";
+    ? "ثانوية ٢٥ فبراير"
+    : "25 February High School";
 
     renderCourses();
 
