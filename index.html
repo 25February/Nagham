@@ -584,8 +584,93 @@ if (course.en === "Piano") {
             content.innerHTML = `
                 <h2>${language === "ar" ? item.ar : item.en}</h2>
                 <img src="${item.image}" alt="${language === "ar" ? item.ar : item.en}" style="width:100%;max-width:600px;border-radius:18px;">
-                <p>${language === "ar" ? "سيتم إضافة محتوى الدرس قريباً" : "Lesson content coming soon"}</p>
-                <button type="button" id="backToPiano">
+${Number(button.dataset.piano) === 0 ? `
+<div style="text-align:start;line-height:1.9;color:#654A35;">
+
+${language === "ar" ? `
+
+<h2 style="color:#A67C45;">١. نبذة عن آلة البيانو</h2>
+<p>البيانو آلة موسيقية ذات مفاتيح، يصدر صوتها في البيانو التقليدي نتيجة اصطدام المطارق بالأوتار عند الضغط على المفاتيح.</p>
+
+<h2 style="color:#A67C45;">٢. تاريخ آلة البيانو</h2>
+<p>اخترع الإيطالي بارتولوميو كريستوفوري آلة البيانو حوالي عام 1700م في إيطاليا، وتميزت بإمكانية التحكم في شدة الصوت حسب قوة العزف.</p>
+
+<h2 style="color:#A67C45;">٣. أنواع البيانو</h2>
+<ul>
+<li><b>البيانو الكبير (Grand Piano):</b> أوتاره أفقية ويستخدم في الحفلات الموسيقية.</li>
+<li><b>البيانو العمودي (Upright Piano):</b> أوتاره عمودية ويتميز بصغر حجمه نسبياً.</li>
+<li><b>البيانو الرقمي (Digital Piano):</b> يعتمد على إنتاج الصوت إلكترونياً.</li>
+</ul>
+
+<h2 style="color:#A67C45;">٤. أجزاء آلة البيانو</h2>
+<ul>
+<li>المفاتيح: تستخدم لعزف النغمات.</li>
+<li>المطارق: تضرب الأوتار لإنتاج الصوت.</li>
+<li>الأوتار: تهتز لإصدار النغمات.</li>
+<li>لوحة الرنين: تساعد على تضخيم الصوت.</li>
+<li>الدواسات: تتحكم في خصائص الصوت واستمراره.</li>
+</ul>
+
+<h2 style="color:#A67C45;">٥. مفاتيح البيانو</h2>
+<p>يحتوي البيانو القياسي على 88 مفتاحاً، منها 52 مفتاحاً أبيض و36 مفتاحاً أسود.</p>
+
+<p>أسماء النغمات الأساسية:</p>
+<p style="text-align:center;font-weight:bold;background:#E5CDB4;padding:15px;border-radius:12px;">
+دو - ري - مي - فا - صول - لا - سي
+</p>
+
+<h2 style="color:#A67C45;">٦. دواسات البيانو</h2>
+<ul>
+<li><b>الدواسة اليمنى:</b> تساعد على استمرار رنين النغمات بعد رفع الأصابع.</li>
+<li><b>الدواسة الوسطى:</b> تستمر معها نغمات مختارة في البيانو الكبير، وقد تختلف وظيفتها حسب نوع البيانو.</li>
+<li><b>الدواسة اليسرى:</b> تساعد على تخفيف الصوت وتغيير طابعه.</li>
+</ul>
+
+` : `
+
+<h2 style="color:#A67C45;">1. Introduction to Piano</h2>
+<p>The piano is a keyboard musical instrument. In an acoustic piano, pressing the keys causes hammers to strike strings and produce sound.</p>
+
+<h2 style="color:#A67C45;">2. History of the Piano</h2>
+<p>The piano was invented around 1700 in Italy by Bartolomeo Cristofori. It allows musicians to control the loudness of notes through their touch.</p>
+
+<h2 style="color:#A67C45;">3. Types of Piano</h2>
+<ul>
+<li><b>Grand Piano:</b> Has horizontal strings and is commonly used in concerts.</li>
+<li><b>Upright Piano:</b> Has vertical strings and a more compact design.</li>
+<li><b>Digital Piano:</b> Produces sound electronically.</li>
+</ul>
+
+<h2 style="color:#A67C45;">4. Piano Parts</h2>
+<ul>
+<li>Keys: Used to play musical notes.</li>
+<li>Hammers: Strike the strings.</li>
+<li>Strings: Vibrate to produce sound.</li>
+<li>Soundboard: Amplifies the sound.</li>
+<li>Pedals: Control sound characteristics and sustain.</li>
+</ul>
+
+<h2 style="color:#A67C45;">5. Piano Keys</h2>
+<p>A standard piano has 88 keys: 52 white keys and 36 black keys.</p>
+
+<p>The basic musical notes are:</p>
+<p style="text-align:center;font-weight:bold;background:#E5CDB4;padding:15px;border-radius:12px;">
+C - D - E - F - G - A - B
+</p>
+
+<h2 style="color:#A67C45;">6. Piano Pedals</h2>
+<ul>
+<li><b>Right Pedal:</b> Sustains the sound after the keys are released.</li>
+<li><b>Middle Pedal:</b> Sustains selected notes on a grand piano. Its function may vary by piano type.</li>
+<li><b>Left Pedal:</b> Softens the sound and changes its tone.</li>
+</ul>
+
+`}
+
+</div>
+` : `
+<p>${language === "ar" ? "سيتم إضافة محتوى الدرس قريباً" : "Lesson content coming soon"}</p>
+`}                <button type="button" id="backToPiano">
                     ${language === "ar" ? "العودة إلى دروس البيانو" : "Back to Piano Lessons"}
                 </button>
             `;
