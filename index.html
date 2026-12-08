@@ -518,10 +518,86 @@ function openLesson(index, scroll = true) {
         language === "ar"
         ? course.ar : course.en;
 
-    document.getElementById("lessonContent")
-        .textContent =
+const content = document.getElementById("lessonContent");
+
+if (course.en === "Piano") {
+
+    const pianoLessons = [
+        {
+            ar: "التعرّف على آلة البيانو",
+            en: "Introduction to Piano",
+            image: "piano-intro.jpg.jpeg"
+        },
+        {
+            ar: "أساسيات العزف",
+            en: "Playing Fundamentals",
+            image: "piano-basics.jpg.jpeg"
+        },
+        {
+            ar: "بداية العزف",
+            en: "First Steps in Playing",
+            image: "piano-playing.jpg.jpeg"
+        },
+        {
+            ar: "البيانو التفاعلي",
+            en: "Interactive Piano",
+            image: "piano-interactive.jpg.jpeg"
+        }
+    ];
+
+    content.innerHTML = `
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+            gap:20px;
+            margin:25px 0;
+        ">
+        ${pianoLessons.map((item, i) => `
+            <button type="button" data-piano="${i}" style="
+                background:#FFF5E9;
+                border:1px solid #E5CDB4;
+                border-radius:18px;
+                padding:15px;
+                cursor:pointer;
+                color:#654A35;
+                font-family:inherit;
+                box-shadow:0 4px 12px #654A3515;
+            ">
+                <img src="${item.image}" alt="${language === "ar" ? item.ar : item.en}" style="
+                    width:100%;
+                    aspect-ratio:3/2;
+                    object-fit:cover;
+                    border-radius:12px;
+                ">
+                <p style="color:#947044;">
+                    ${language === "ar" ? "الدرس" : "Lesson"} ${i + 1}
+                </p>
+                <h3>${language === "ar" ? item.ar : item.en}</h3>
+            </button>
+        `).join("")}
+        </div>
+    `;
+
+    content.querySelectorAll("[data-piano]").forEach(button => {
+        button.onclick = () => {
+            const item = pianoLessons[Number(button.dataset.piano)];
+            content.innerHTML = `
+                <h2>${language === "ar" ? item.ar : item.en}</h2>
+                <img src="${item.image}" alt="${language === "ar" ? item.ar : item.en}" style="width:100%;max-width:600px;border-radius:18px;">
+                <p>${language === "ar" ? "سيتم إضافة محتوى الدرس قريباً" : "Lesson content coming soon"}</p>
+                <button type="button" id="backToPiano">
+                    ${language === "ar" ? "العودة إلى دروس البيانو" : "Back to Piano Lessons"}
+                </button>
+            `;
+            document.getElementById("backToPiano").onclick = () => openLesson(index);
+        };
+    });
+
+} else {
+    content.textContent =
         language === "ar"
         ? course.lessonAr : course.lessonEn;
+}
 
     const lesson =
         document.getElementById("lesson");
